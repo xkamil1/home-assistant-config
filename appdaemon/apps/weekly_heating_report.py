@@ -15,7 +15,7 @@ class WeeklyHeatingReport(hass.Hass):
 
     def initialize(self):
         self._api_key = self.args.get("anthropic_api_key", "")
-        self._notify = self.args.get("notify_entity", "notify.mobile_app_iphone_17")
+        self._notify = self.args.get("notify_entity", "notify.mobile_app_iphone12")
         self._influx_host = self.args.get("influxdb_host", "a0d7b954-influxdb")
         self._influx_port = self.args.get("influxdb_port", 8086)
         self._influx_db = self.args.get("influxdb_db", "homeassistant")

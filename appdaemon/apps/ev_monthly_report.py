@@ -164,7 +164,7 @@ Home Assistant - ha.hanusek.net
 
         # Also push notification
         try:
-            self.call_service("notify/mobile_app_iphone_17",
+            self.call_service("notify/mobile_app_iphone12",
                               title="EV Report - {} {}".format(month_name, year),
                               message="{:.1f} kWh celkem ({:.0f} Kc)".format(
                                   total_kwh, cost_czk))

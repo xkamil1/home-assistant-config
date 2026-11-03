@@ -5,7 +5,7 @@ from datetime import datetime, timedelta
 from collections import defaultdict
 
 PERSONS = {
-    "Kamil": "device_tracker.iphone",
+    "Kamil": "person.kamil",
     "Romana": "device_tracker.iphone_7",
     "Nela": "device_tracker.iphone_4",
     "Adela": "device_tracker.unifi_default_e8_78_65_76_57_83",

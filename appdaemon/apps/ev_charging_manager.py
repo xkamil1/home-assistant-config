@@ -25,7 +25,7 @@ class EVChargingManager(hass.Hass):
             self.args.get("influxdb_user", "db_write"),
             self.args.get("influxdb_password", "db_write_pass")
         )
-        self._notify = self.args.get("notify_entity", "notify.mobile_app_iphone_17")
+        self._notify = self.args.get("notify_entity", "notify.mobile_app_iphone12")
         self._day_amps = int(self.args.get("day_current_a", 6))
         self._night_amps = int(self.args.get("night_current_a", 13))
         self._day_start = int(self.args.get("day_start_hour", 5))

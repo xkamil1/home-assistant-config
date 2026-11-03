@@ -8,7 +8,7 @@ class DailyEnergyReport(hass.Hass):
     """Daily energy report at 21:00 via push notification."""
 
     def initialize(self):
-        self._notify = self.args.get("notify_entity", "notify.mobile_app_iphone_17")
+        self._notify = self.args.get("notify_entity", "notify.mobile_app_iphone12")
         self._influx_host = self.args.get("influxdb_host", "a0d7b954-influxdb")
         self._influx_port = self.args.get("influxdb_port", 8086)
         self._influx_db = self.args.get("influxdb_db", "homeassistant")

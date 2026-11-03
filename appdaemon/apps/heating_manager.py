@@ -3,7 +3,7 @@ import requests
 from datetime import datetime, timedelta
 
 TRACKERS = {
-    "Kamil": "device_tracker.iphone",
+    "Kamil": "person.kamil",
     "Romana": "device_tracker.iphone_7",
     "Nela": "device_tracker.iphone_4",
     "Adela": "device_tracker.unifi_default_e8_78_65_76_57_83",
@@ -23,13 +23,13 @@ DAIKIN = {
     "Pracovna": {
         "climate": "climate.pracovna_room_temperature",
         "temp": "sensor.2_temperature",
-        "tracker": "device_tracker.iphone",  # Kamil
+        "tracker": "person.kamil",  # Kamil
         "presence_only": True,  # only turn off when away, no auto heat/cool
     },
     "Loznice": {
         "climate": "climate.loznice_room_temperature",
         "temp": "sensor.teplota_loznice_temperature",
-        "tracker": ["device_tracker.iphone", "device_tracker.iphone_7"],  # Kamil OR Romana
+        "tracker": ["person.kamil", "device_tracker.iphone_7"],  # Kamil OR Romana
         "presence_only": True,  # only turn off when away, no auto heat/cool
     },
 }
@@ -390,7 +390,7 @@ class HeatingManager(hass.Hass):
         self.log("Boiler START ({}): {:.1f}C (TC target {:.1f}->{:.1f}C)".format(
             reason, temp, self._saved_tc_target, boiler_target))
         try:
-            self.call_service("notify/mobile_app_iphone_17",
+            self.call_service("notify/mobile_app_iphone12",
                               title="Bojler", message="Ohrev zahajen ({:.1f}C)".format(temp))
         except Exception:
             pass
@@ -422,7 +422,7 @@ class HeatingManager(hass.Hass):
         temp = self._f("sensor.teplota_bojler_spodni_teplota", 0)
         self.log("Boiler STOP ({}): {:.1f}C".format(reason, temp))
         try:
-            self.call_service("notify/mobile_app_iphone_17",
+            self.call_service("notify/mobile_app_iphone12",
                               title="Bojler", message="Ohrev dokoncen ({:.1f}C)".format(temp))
         except Exception:
             pass

@@ -260,7 +260,7 @@ class AIAgent(hass.Hass):
             msg = "{} ({} ok, {} chyb)".format(
                 plan.get('summary', 'Akce dokoncena'), ok_count, fail_count)
         try:
-            self.call_service("notify/mobile_app_iphone_17",
+            self.call_service("notify/mobile_app_iphone12",
                               title="AI Agent", message=msg)
         except Exception as e:
             self.log("Push notify error: {}".format(e))

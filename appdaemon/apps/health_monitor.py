@@ -6,7 +6,7 @@ from datetime import datetime, timedelta
 class HealthMonitor(hass.Hass):
 
     def initialize(self):
-        self._notify = self.args.get("notify_service", "notify/mobile_app_iphone_17")
+        self._notify = self.args.get("notify_service", "notify/mobile_app_iphone12")
         self._interval = int(self.args.get("check_interval", 300))
         self._cooldown_min = int(self.args.get("cooldown_minutes", 60))
 
