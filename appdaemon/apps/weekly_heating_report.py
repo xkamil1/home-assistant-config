@@ -88,11 +88,11 @@ class WeeklyHeatingReport(hass.Hass):
 
         # Outdoor temp daily
         outdoor_daily = self._series_values(self._influx_query(
-            'SELECT mean("value") FROM "\u00b0C" WHERE "entity_id" = \'venkovni_teplota_temperature\' AND {} GROUP BY time(1d) fill(none)'.format(period)))
+            'SELECT mean("value") FROM "\u00b0C" WHERE "entity_id" = \'venkovni_teplota\' AND {} GROUP BY time(1d) fill(none)'.format(period)))
 
         # Outdoor temp hourly (for fireplace detection)
         outdoor_hourly = self._series_values(self._influx_query(
-            'SELECT mean("value") FROM "\u00b0C" WHERE "entity_id" = \'venkovni_teplota_temperature\' AND {} GROUP BY time(1h) fill(none)'.format(hourly_period)))
+            'SELECT mean("value") FROM "\u00b0C" WHERE "entity_id" = \'venkovni_teplota\' AND {} GROUP BY time(1h) fill(none)'.format(hourly_period)))
 
         # Indoor temp daily
         indoor_daily = self._series_values(self._influx_query(

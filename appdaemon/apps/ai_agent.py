@@ -397,7 +397,7 @@ class AIAgent(hass.Hass):
             "3w_topeni": "switch.tepelnecerpadlo_3w_topeni",
             "heating_target": "climate.topeni",
             "summer_mode": "input_boolean.summer_mode",
-            "outdoor_temp": "sensor.venkovni_teplota_temperature",
+            "outdoor_temp": "sensor.venkovni_teplota",
             "indoor_temp": "sensor.teplota_obyvak_temperature",
             "solar_confidence_tomorrow": "sensor.solar_confidence_tomorrow",
             "forcible_charge": "sensor.batteries_forcible_charge",

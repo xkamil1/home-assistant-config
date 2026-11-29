@@ -190,7 +190,7 @@ class WeatherLogger(hass.Hass):
         fve_daily = self._f("sensor.inverter_daily_yield")
 
         # Outdoor temperature from our sensor
-        outdoor_temp = self._f("sensor.venkovni_teplota_temperature")
+        outdoor_temp = self._f("sensor.venkovni_teplota")
 
         fields = [
             'owm_condition="{}"'.format(owm_condition),

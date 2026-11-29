@@ -240,6 +240,55 @@ template:
           {{ 1 if is_state('switch.tepelnecerpadlo_bojler', 'on') else 0 }}
         device_class: power
         unit_of_measurement: ""
+  # Minimum hodinove predpovedi na 14 h (Met.no) pro mrazovou ochranu virivky (spa_freeze_guard, 2026-11-28)
+  - trigger:
+      - platform: time_pattern
+        minutes: "/30"
+      - platform: homeassistant
+        event: start
+      - platform: event
+        event_type: event_template_reloaded
+    action:
+      - service: weather.get_forecasts
+        target:
+          entity_id: weather.forecast_home
+        data:
+          type: hourly
+        response_variable: fc
+    sensor:
+      - name: "Spa predpoved min 14h"
+        unique_id: spa_predpoved_min_14h
+        unit_of_measurement: "°C"
+        device_class: temperature
+        state: >
+          {{ fc['weather.forecast_home'].forecast[:14] | map(attribute='temperature') | min }}
+
+  # Venkovní teplota z venkovních jednotek Daikin (2026-11-28):
+  # jednotka 1 = Adéla/Nela/Pracovna (stejná data, bere se první dostupná), jednotka 2 = Ložnice.
+  # Průměr dostupných; bez obou fallback OpenWeatherMap. Bateriové čidlo venkovni_teplota záměrně nepoužito.
+  - sensor:
+      - name: "Venkovní teplota"
+        unique_id: venkovni_teplota_daikin
+        unit_of_measurement: "°C"
+        device_class: temperature
+        state_class: measurement
+        state: >
+          {% set ns = namespace(v=[]) %}
+          {% for e in ['sensor.nela_pokoj_climatecontrol_outdoor_temperature',
+                       'sensor.adela_pokoj_climatecontrol_outdoor_temperature',
+                       'sensor.pracovna_climatecontrol_outdoor_temperature'] %}
+            {% if ns.v | length == 0 and is_number(states(e)) %}{% set ns.v = [states(e) | float] %}{% endif %}
+          {% endfor %}
+          {% if is_number(states('sensor.loznice_climatecontrol_outdoor_temperature')) %}
+            {% set ns.v = ns.v + [states('sensor.loznice_climatecontrol_outdoor_temperature') | float] %}
+          {% endif %}
+          {% if ns.v | length > 0 %}
+            {{ (ns.v | average) | round(1) }}
+          {% elif is_number(states('sensor.openweathermap_temperature_2')) %}
+            {{ states('sensor.openweathermap_temperature_2') | float | round(1) }}
+          {% else %}
+            unavailable
+          {% endif %}
 #zjištění, zda je přetok nebo spotřeba
 
 

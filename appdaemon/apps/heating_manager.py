@@ -181,7 +181,7 @@ class HeatingManager(hass.Hass):
 
     def _log_state(self, entity, domain, state, previous, reason):
         """Log state transition to InfluxDB state_log."""
-        venkovni = self._f("sensor.venkovni_teplota_temperature")
+        venkovni = self._f("sensor.venkovni_teplota")
         obyvak = self._f("sensor.teplota_obyvak_temperature")
         line = (
             'state_log,entity={ent},domain={dom} '
@@ -199,7 +199,7 @@ class HeatingManager(hass.Hass):
         self._last_action = description
         self._last_action_time = datetime.now().strftime("%H:%M")
 
-        venkovni = self._f("sensor.venkovni_teplota_temperature")
+        venkovni = self._f("sensor.venkovni_teplota")
         obyvak = self._f("sensor.teplota_obyvak_temperature")
         who = ",".join(self._who_home()) or "nikdo"
 
@@ -776,7 +776,7 @@ class HeatingManager(hass.Hass):
     # ── Status sensor ──────────────────────────────────────────────────────
 
     def _update_sensor(self):
-        venkovni = self._f("sensor.venkovni_teplota_temperature")
+        venkovni = self._f("sensor.venkovni_teplota")
         obyvak = self._f("sensor.teplota_obyvak_temperature")
         ct = self.get_state("climate.topeni", attribute="temperature")
 
@@ -801,7 +801,7 @@ class HeatingManager(hass.Hass):
                        })
 
     def _log_summary(self):
-        venkovni = self._f("sensor.venkovni_teplota_temperature")
+        venkovni = self._f("sensor.venkovni_teplota")
         obyvak = self._f("sensor.teplota_obyvak_temperature")
         ct = self.get_state("climate.topeni", attribute="temperature")
         who = self._who_home()
